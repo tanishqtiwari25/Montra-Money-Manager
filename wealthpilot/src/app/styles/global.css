@@ -180,3 +180,7 @@
 }
 @media (max-width:479px) { .topbar-search input::placeholder { color: transparent; } .topbar-search { max-width:none; } .kpi-value { font-size: 23px; } }
 @media (prefers-reduced-transparency:reduce) { .topbar,.mobile-navigation,.desktop-sidebar { background: rgb(var(--panel)); backdrop-filter: none; } }
+
+.sidebar-attribution { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 10px; line-height: 1.5; white-space: nowrap; }
+.sidebar-attribution strong { font-weight: 600; color: rgb(var(--ink)); }
+.sidebar-attribution-mark .wp-brand-symbol { width: 23px; height: 23px; }
