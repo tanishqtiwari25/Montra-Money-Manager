@@ -30,7 +30,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     const refresh = () => { useGoalPlan.getState().invalidate(); if(timer)clearTimeout(timer); timer=setTimeout(()=>{void useGoalPlan.getState().load();if(!IS_DEMO)void useOverview.getState().load(true);},100); };
     const subscriptions = [useAccounts,useCards,useLoans,useTransactions,useBudgets,useGoals].map(store=>store.subscribe((state,previous)=>{if(state.items!==previous.items)refresh();}));
     subscriptions.push(useUser.subscribe((state,previous)=>{if(state.profile!==previous.profile)refresh();}));
-    const focus=()=>{void useGoalPlan.getState().load();if(!IS_DEMO)void useOverview.getState().load(true);};window.addEventListener('focus',focus);void useGoalPlan.getState().load();
+    const focus=()=>{void useGoalPlan.getState().load();if(!IS_DEMO)void useOverview.getState().load(true);};if(!IS_DEMO)window.addEventListener('focus',focus);void useGoalPlan.getState().load();
     return ()=>{subscriptions.forEach(unsubscribe=>unsubscribe());if(timer)clearTimeout(timer);window.removeEventListener('focus',focus);};
   },[auth.status,auth.epoch]);
   useFinancialNotifications();
