@@ -184,3 +184,10 @@
 .sidebar-attribution { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 10px; line-height: 1.5; white-space: nowrap; }
 .sidebar-attribution strong { font-weight: 600; color: rgb(var(--ink)); }
 .sidebar-attribution-mark .wp-brand-symbol { width: 23px; height: 23px; }
+
+/* Keep attribution visible while the menu scrolls independently. */
+.desktop-sidebar { overflow: hidden; }
+.desktop-sidebar > .sidebar-scroll { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.sidebar-scroll > * { flex-shrink: 0; }
+.sidebar-scroll > nav { margin-bottom: 24px; }
+.desktop-sidebar > .sidebar-footer { flex: 0 0 auto; margin-top: 0; padding-top: 16px; border-top: 1px solid rgb(var(--line)); background: rgb(var(--panel)); }
